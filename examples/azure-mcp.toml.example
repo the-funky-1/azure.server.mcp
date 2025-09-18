@@ -1,0 +1,70 @@
+# Azure MCP Configuration Example
+# Copy this file to your project root as 'azure-mcp.toml' and customize
+
+[project]
+name = "my-application"
+type = "auto"  # or specific: "react", "nodejs", "python", etc.
+
+# Optional: Override project type detection
+# type = "nextjs"
+
+# Optional: Specify database requirement
+# database = "postgresql"  # or "mysql", "sqlserver", false
+
+# Optional: Enable additional services
+# redis = true
+# storage = true
+
+[environments.dev]
+region = "eastus"
+sku = "Free"
+instances = 1
+database = false
+redis = false
+enable_monitoring = false
+enable_cdn = false
+enable_ssl = true
+
+[environments.staging]
+region = "eastus"
+sku = "Basic"
+instances = 1
+database = "sqlite"
+redis = false
+enable_monitoring = true
+enable_cdn = false
+enable_ssl = true
+
+[environments.production]
+region = "eastus"
+sku = "Standard"
+instances = 2
+database = "postgresql"
+redis = true
+enable_monitoring = true
+enable_cdn = true
+enable_ssl = true
+
+# Optional: Azure subscription settings
+[azure]
+# subscription_id = "your-subscription-id"  # Optional, uses az cli default
+# resource_group_prefix = "myapp"           # Optional, uses project name
+# location = "eastus"                       # Optional, default region
+
+# Optional: Cost management
+[cost]
+# optimization_level = "standard"  # "aggressive", "standard", "minimal"
+# budget_alert_threshold = 80      # Percentage of budget for alerts
+# monthly_budget = 100             # USD
+
+# Optional: Security settings
+[security]
+# enable_https_only = true
+# enable_managed_identity = true
+# key_vault_integration = true
+
+# Optional: Monitoring and logging
+[monitoring]
+# enable_application_insights = true
+# log_retention_days = 30
+# enable_alerts = true

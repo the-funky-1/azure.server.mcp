@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azure-developer-mcp"
+version = "1.0.0"
+description = "Azure Developer MCP Server - Simplified Azure deployment and management"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Azure MCP Team", email = "azure-mcp@example.com"}
+]
+keywords = ["azure", "mcp", "deployment", "devops", "infrastructure"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "azure-identity>=1.15.0",
+    "azure-mgmt-resource>=23.0.0",
+    "azure-mgmt-web>=7.2.0",
+    "azure-mgmt-storage>=21.0.0",
+    "azure-mgmt-sql>=4.0.0",
+    "azure-mgmt-containerinstance>=10.1.0",
+    "azure-mgmt-keyvault>=10.3.0",
+    "azure-mgmt-monitor>=6.0.0",
+    "azure-mgmt-costmanagement>=4.0.0",
+    "pydantic>=2.5.0",
+    "rich>=13.7.0",
+    "typer>=0.9.0",
+    "jinja2>=3.1.0",
+    "toml>=0.10.0",
+    "asyncio>=3.4.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.9.0",
+    "isort>=5.12.0",
+    "flake8>=6.1.0",
+    "mypy>=1.6.0",
+    "pre-commit>=3.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/azure-mcp/azure-developer-mcp"
+Repository = "https://github.com/azure-mcp/azure-developer-mcp"
+Documentation = "https://github.com/azure-mcp/azure-developer-mcp#readme"
+"Bug Reports" = "https://github.com/azure-mcp/azure-developer-mcp/issues"
+
+[project.scripts]
+azure-mcp = "azure_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
