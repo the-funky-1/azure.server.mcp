@@ -4,7 +4,15 @@
       "mcp__sequential-thinking__sequentialthinking",
       "mcp__serena__activate_project",
       "Bash(chmod:*)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(pip install:*)",
+      "Bash(azure-mcp:*)",
+      "Bash(python:*)",
+      "Bash(az provider register:*)",
+      "Bash(az provider show:*)",
+      "Bash(az container list:*)",
+      "Bash(az vm list-usage:*)",
+      "Bash(az container:*)"
     ],
     "deny": [],
     "ask": []

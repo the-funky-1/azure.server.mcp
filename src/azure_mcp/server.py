@@ -16,7 +16,7 @@ from mcp.types import (
     ListToolsResult,
     TextContent,
     Tool,
-    McpError,
+    JSONRPCError,
 )
 
 from .core.auth import AzureAuthManager
@@ -196,14 +196,14 @@ class AzureMCPServer:
                 elif name == "azure_manage":
                     result = await self.tools["manage"].execute(arguments)
                 else:
-                    raise McpError(INVALID_PARAMS, f"Unknown tool: {name}")
+                    raise JSONRPCError(INVALID_PARAMS, f"Unknown tool: {name}")
 
                 return [TextContent(type="text", text=result)]
 
             except Exception as e:
                 logger.error(f"Tool execution error: {e}", exc_info=True)
                 error_msg = f"Tool execution failed: {str(e)}"
-                raise McpError(INTERNAL_ERROR, error_msg)
+                raise JSONRPCError(INTERNAL_ERROR, error_msg)
 
     async def _ensure_initialized(self) -> None:
         """Ensure all components are initialized."""
